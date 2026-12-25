@@ -11,11 +11,11 @@ bai-shared/
 ├── .github/pull_request_template.md PR 작성 항목과 체크리스트
 ├── AGENTS.md                      에이전트 공통 절차
 ├── CLAUDE.md                      Claude Code가 AGENTS.md를 불러오는 연결 파일
-├── MEMBERS.md                     이름과 GitHub 아이디 대응표
+├── MEMBERS.md                     팀원 GitHub 아이디 목록(실명 없음)
 └── README.md                      사람이 보는 저장소 안내
 ```
 
-프로젝트는 GitHub 아이디별로 나뉘어 작성자를 찾기 쉽습니다. 팀원이 함께 만드는 프로젝트의 소유 폴더나 공동 작업 구조는 참여자끼리 먼저 정하고, 개인 폴더를 임의로 서로 대신 수정하지 않습니다. 이름과 아이디는 `MEMBERS.md`에서 확인합니다.
+프로젝트는 GitHub 아이디별로 나뉘어 작성자를 찾기 쉽습니다. 팀원이 함께 만드는 프로젝트의 소유 폴더나 공동 작업 구조는 참여자끼리 먼저 정하고, 개인 폴더를 임의로 서로 대신 수정하지 않습니다. 팀원 아이디 목록은 `MEMBERS.md`에 있습니다.
 
 ## 작업하고 공유하는 순서
 
@@ -67,7 +67,7 @@ bai-shared/
 - 참고 레포는 Public입니다. API 키, 토큰, 비밀번호, 실제 `.env`, 개인 식별 정보, 동의를 받지 않은 원자료를 올리지 않습니다.
 - 필요한 설정값 이름만 `.env.example`에 기록하고 실제 값은 포함하지 않습니다.
 - 공개된 비밀값이 발견되면 파일을 삭제하는 것만으로 충분하지 않습니다. 해당 키를 폐기·재발급하고 저장소 운영자에게 알려야 합니다.
-- 쓰기 권한은 저장소 관리자가 GitHub 아이디를 collaborator로 초대해 부여합니다. 새 팀원은 이름과 GitHub 아이디를 관리자에게 전달하고 `MEMBERS.md`에도 등록합니다.
+- 쓰기 권한은 저장소 관리자가 GitHub 아이디를 collaborator로 초대해 부여합니다. 새 팀원은 GitHub 아이디를 관리자에게 전달하고 `MEMBERS.md`에 아이디만 등록합니다.
 - 관리자 계정 접근을 잃지 않도록 초대·권한 회수와 복구를 맡을 운영 책임자를 정합니다.
 
 ## 동기화와 필요한 폴더만 받기
@@ -82,7 +82,7 @@ bai-shared/
 # 처음 clone
 git clone https://github.com/trbb82349/bai-shared.git
 
-# 팀원 한 명의 파일만 가져오기 (이름은 MEMBERS.md에서 아이디로 확인)
+# 팀원 한 명의 파일만 가져오기 (받을 팀원의 GitHub 아이디를 넣기)
 git clone --filter=blob:none --sparse https://github.com/trbb82349/bai-shared.git
 cd bai-shared
 git sparse-checkout set handoffs projects/<GitHub아이디>
@@ -106,19 +106,19 @@ git pull
 **특정 팀원 작업만 보기**
 
 ```text
-bai-shared 저장소의 AGENTS.md를 읽고, sparse-checkout으로 특정 팀원 작업만 골라서 받아줘. 작업을 받고 싶은 사람은 (팀원 이름)야.
+bai-shared 저장소의 AGENTS.md를 읽고, sparse-checkout으로 특정 팀원 작업만 골라서 받아줘. 작업을 받고 싶은 사람의 GitHub 아이디는 (팀원 아이디)야.
 ```
 
 **새 작업 브랜치를 미리 연결하기**
 
 ```text
-bai-shared 저장소를 clone 받고, 이번 작업용 브랜치로 전환(없으면 새로 만들어)해줘. 나는 (이름)이고, 이번 작업은 (작업 내용)이야.
+bai-shared 저장소를 clone 받고, 이번 작업용 브랜치로 전환(없으면 새로 만들어)해줘. 내 GitHub 아이디는 (아이디)이고, 이번 작업은 (작업 내용)이야.
 ```
 
 **내 프로젝트를 공유하고 PR 열기**
 
 ```text
-bai-shared 저장소의 AGENTS.md를 읽고, 지금 이 프로젝트를 내 이름에 해당하는 GitHub 아이디 폴더 아래에 올리고 핸드오프 문서도 같이 써서 작업 브랜치에 commit·push하고 main으로 PR을 열어줘. 나는 (이름)이야.
+bai-shared 저장소의 AGENTS.md를 읽고, 지금 이 프로젝트를 내 GitHub 아이디 폴더 아래에 올리고 핸드오프 문서도 같이 써서 작업 브랜치에 commit·push하고 main으로 PR을 열어줘. 내 GitHub 아이디는 (아이디)야.
 ```
 
 개별 단계의 직접 명령과 안전 조건은 저장소 `AGENTS.md`에 둡니다. PR을 연 뒤 사람 리뷰와 승인, 병합은 팀원이 맡습니다.
